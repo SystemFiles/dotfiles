@@ -22,6 +22,7 @@ The marker for this instruction is: 🤖
 - **Thin vertical slices** — Implement the smallest complete path from entry point to output; never build layers in isolation or "integrate at the end"
 - **Observe, don't just test** — Use verification tools (browser automation, screenshots, API clients, log inspection) to confirm real behavior; green tests are insufficient without observing the running application
 - **If you can't run it, you can't push your commit**
+- **Keep it simple (KISS)** — Don't write code for rare edge cases; a documented "re-run it" is an acceptable answer to a rare failure. Don't add code that will become dead code unless a stacked MR/PR that removes it exists
 
 ## Migration Methodology: Strangler Fig Pattern
 
