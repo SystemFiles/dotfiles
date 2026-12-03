@@ -34,7 +34,7 @@ The marker for this instruction is: 🤖
 
 ## Version Control: jj-first
 
-- Use `jj` (Jujutsu, https://github.com/jj-vcs/jj) for all VCS operations. Repos on this machine are colocated, so jj acts on the underlying git repo.
+- Use `jj` (Jujutsu, <https://github.com/jj-vcs/jj>) for all VCS operations. Repos on this machine are colocated, so jj acts on the underlying git repo.
 - Prefer jj-native verbs over their git equivalents:
   - status/log/diff → `jj status` / `jj log` / `jj diff`
   - stage + commit → `jj describe -m "..."` then `jj new` (or `jj commit -m "..."`)
@@ -49,3 +49,4 @@ The marker for this instruction is: 🤖
 - Use skills already installed under `~/.agents/skills/` (or a tool-local `skills/` dir) when a task matches a skill's purpose. Install and update them from [SystemFiles/skills](https://github.com/SystemFiles/skills); this repo does not install skills.
 - If a Makefile or Taskfile exists, prefer its targets (check `make help` or `task -l`) over calling tools directly (e.g. use `task test` instead of `go test ./...`).
 - Use ASCII diagrams in markdown to help explain complex systems and interactions.
+- When an AWS CLI or SDK call fails on missing or expired SSO credentials, run `aws sso login` (same `--profile`) yourself and retry. Don't ask me to log in.
