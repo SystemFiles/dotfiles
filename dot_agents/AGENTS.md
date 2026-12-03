@@ -22,6 +22,7 @@ The marker for this instruction is: 🤖
 - **Thin vertical slices** — Implement the smallest complete path from entry point to output; never build layers in isolation or "integrate at the end"
 - **Observe, don't just test** — Use verification tools (browser automation, screenshots, API clients, log inspection) to confirm real behavior; green tests are insufficient without observing the running application
 - **If you can't run it, you can't push your commit**
+- **Keep it simple (KISS)** — Don't write code for rare edge cases; a documented "re-run it" is an acceptable answer to a rare failure. Don't add code that will become dead code unless a stacked MR/PR that removes it exists
 
 ## Migration Methodology: Strangler Fig Pattern
 
@@ -34,13 +35,14 @@ The marker for this instruction is: 🤖
 
 ## Version Control: jj-first
 
-- Use `jj` (Jujutsu, https://github.com/jj-vcs/jj) for all VCS operations. Repos on this machine are colocated, so jj acts on the underlying git repo.
+- Use `jj` (Jujutsu, <https://github.com/jj-vcs/jj>) for all VCS operations. Repos on this machine are colocated, so jj acts on the underlying git repo.
 - Prefer jj-native verbs over their git equivalents:
   - status/log/diff → `jj status` / `jj log` / `jj diff`
   - stage + commit → `jj describe -m "..."` then `jj new` (or `jj commit -m "..."`)
   - sync → `jj git fetch --all-remotes` then `jj rebase -d 'trunk()'`
   - push → `jj git push`
   - undo → `jj undo` (never `git reset --hard` on jj-managed work)
+- Commit often. Make each separable step of work its own commit (`jj commit -m "..."`) as soon as it is done: a refactor, a feature slice, review fixes, docs. Put follow-up changes in new commits; don't squash them into earlier ones unless I ask.
 - Fall back to `git` only when jj cannot perform the operation (missing jj install, non-colocated repo, jj-unsupported subcommand). Call out the fallback explicitly in your response.
 - Do not run `git rebase`, `git reset`, `git commit --amend`, `git cherry-pick`, or interactive history-editing commands on a jj-colocated repo — use `jj squash`, `jj split`, `jj rebase`, `jj edit`, or `jj absorb` instead.
 
@@ -49,3 +51,4 @@ The marker for this instruction is: 🤖
 - Use skills already installed under `~/.agents/skills/` (or a tool-local `skills/` dir) when a task matches a skill's purpose. Install and update them from [SystemFiles/skills](https://github.com/SystemFiles/skills); this repo does not install skills.
 - If a Makefile or Taskfile exists, prefer its targets (check `make help` or `task -l`) over calling tools directly (e.g. use `task test` instead of `go test ./...`).
 - Use ASCII diagrams in markdown to help explain complex systems and interactions.
+- When an AWS CLI or SDK call fails on missing or expired SSO credentials, run `aws sso login` (same `--profile`) yourself and retry. Don't ask me to log in.
