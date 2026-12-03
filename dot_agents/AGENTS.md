@@ -42,6 +42,7 @@ The marker for this instruction is: 🤖
   - sync → `jj git fetch --all-remotes` then `jj rebase -d 'trunk()'`
   - push → `jj git push`
   - undo → `jj undo` (never `git reset --hard` on jj-managed work)
+- Commit often. Make each separable step of work its own commit (`jj commit -m "..."`) as soon as it is done: a refactor, a feature slice, review fixes, docs. Put follow-up changes in new commits; don't squash them into earlier ones unless I ask.
 - Fall back to `git` only when jj cannot perform the operation (missing jj install, non-colocated repo, jj-unsupported subcommand). Call out the fallback explicitly in your response.
 - Do not run `git rebase`, `git reset`, `git commit --amend`, `git cherry-pick`, or interactive history-editing commands on a jj-colocated repo — use `jj squash`, `jj split`, `jj rebase`, `jj edit`, or `jj absorb` instead.
 
