@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|StrReplace",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.grok/hooks/run-shellcheck.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.grok/hooks/lint-markdown.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

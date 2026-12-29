@@ -27,7 +27,10 @@
 .claude/statusline-simple.sh
 .cursor/agents
 .cursor/commands
+.cursor/hooks
+.cursor/hooks.json
 .cursor/rules
+.cursor/statusline.sh
 .codex/AGENTS.md
 .codex/prompts
 .codex/rules
