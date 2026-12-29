@@ -1,0 +1,46 @@
+#!/bin/bash
+# chezmoi modify_ script for ~/.grok/config.toml.
+#
+# Grok Build writes runtime preferences into this same file ([models], [hints],
+# disabled_mcp_servers, ...). chezmoi must NOT own the whole file or it would
+# clobber interactive model/hint changes on every `chezmoi apply`. Instead, this
+# modify_ script receives the live target file on stdin, replaces or appends
+# only the [ui.status_line] table, and preserves every other section verbatim.
+set -uo pipefail
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:/home/linuxbrew/.linuxbrew/bin:/usr/bin:/bin:${PATH:-}"
+
+current="$(cat)"
+
+read -r -d '' desired_block <<'TOML' || true
+[ui.status_line]
+type = "command"
+command = "~/.grok/statusline.sh"
+padding = 2
+refresh_interval = 120
+TOML
+
+if command -v python3 >/dev/null 2>&1; then
+  CURRENT="$current" DESIRED="$desired_block" python3 - <<'PY'
+import os, re, sys
+
+current = os.environ.get("CURRENT", "")
+desired = os.environ["DESIRED"].strip() + "\n"
+
+# Match an existing [ui.status_line] table up to the next [table] header or EOF.
+pattern = re.compile(
+    r"(?ms)^\[ui\.status_line\]\s*\n.*?(?=^\[|\Z)"
+)
+
+if pattern.search(current):
+    out = pattern.sub(desired + "\n", current, count=1)
+else:
+    sep = "" if (not current or current.endswith("\n\n")) else ("\n" if current.endswith("\n") else "\n\n")
+    out = current + sep + desired
+
+# Normalize trailing newlines to a single newline.
+sys.stdout.write(out.rstrip("\n") + "\n")
+PY
+else
+  printf '%s' "$current"
+fi
